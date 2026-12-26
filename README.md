@@ -26,12 +26,12 @@ This [measured example](assets/script/demo.json) saves five visible input tokens
 
 On Windows or Linux, install [Node.js 24 with npm](https://nodejs.org/en/download). Choose either method below.
 
-- **Without Git** — [Download the source ZIP](https://github.com/Azrul16/Promptix/archive/refs/heads/main.zip), extract it to a permanent location, and open a terminal in the extracted folder containing `package.json`. The folder is usually named `Promptix-main`.
-- **With Git** — Open a terminal and run these commands. The repository is named Promptix and the extension appears as Compresix.
+- **Without Git** — [Download the source ZIP](https://github.com/Azrul16/Compresix/archive/refs/heads/main.zip), extract it to a permanent location, and open a terminal in the extracted folder containing `package.json`. The folder is usually named `Compresix-main`.
+- **With Git** — Open a terminal and run these commands.
 
 ```sh
-git clone https://github.com/Azrul16/Promptix.git
-cd Promptix
+git clone https://github.com/Azrul16/Compresix.git
+cd Compresix
 ```
 
 ### 2. Build the extension
