@@ -87,3 +87,5 @@ Verified nine extension unit tests, eleven Python tests, four native Chromium ch
 ## Store submission preparation
 
 Built and checked native ZIPs for Firefox Add-ons and Microsoft Edge Add-ons, a Firefox reviewer source archive, and draft listing text in results/store. Local test coverage remains Chromium fixtures. Submission requires publisher access to the respective store accounts.
+
+Updated Distribution workflow dependencies to releases using Node 24, including the upload action nested inside the Pages composite action. Tag-based publishing remains in place.
