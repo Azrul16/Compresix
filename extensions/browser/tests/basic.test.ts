@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { basic, defaults } from "../src/basic";
-import { spans } from "../src/segments";
+import { basic, defaults } from "../../../packages/core/src/basic";
+import { spans } from "../../../packages/core/src/segments";
 const compact = { ...defaults, compact: true };
 it("protects scope", () => {
   for (const s of [

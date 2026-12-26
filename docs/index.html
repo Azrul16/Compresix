@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Compresix</title>
+<style>
+:root{color-scheme:light dark;font:17px/1.6 system-ui;--mint:light-dark(#006452,#71edc9)}
+body{max-width:780px;margin:auto;padding:clamp(24px,7vw,80px);background:light-dark(#f1faf7,#081a1d);color:light-dark(#142c2c,#e1f5f0)}
+header img{width:68px}h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;margin:.25em 0}section{margin:2.5rem 0;border-top:1px solid #5e8076;padding-top:1rem}a{color:var(--mint)}.install{display:inline-block;background:var(--mint);color:light-dark(white,#081a1d);padding:.65em 1.1em;border-radius:.6em;font-weight:700}
+</style>
+<main>
+<header><img src="icon.png" alt=""><h1>Compresix</h1><p>Shorten AI prompts locally. Preview each change or enable automatic optimization per site.</p></header>
+<section>
+<h2>Install the userscript</h2>
+<ol><li>Install Violentmonkey or Tampermonkey from its official distribution channel for your browser.</li><li>Open the script and confirm its metadata and permissions in the manager.</li><li>Refresh a supported chat tab. Open <strong>Settings</strong> near the composer and opt in for that site. Try <strong>Preview</strong> before sending.</li></ol>
+<a class="install" href="compresix.user.js">Install Compresix userscript</a>
+<p>The script runs on ChatGPT, Gemini, Claude and DeepSeek only. It uses manager storage for settings and estimated token savings. Its HTTP permission is limited to the optional loopback engine. Use one Compresix installation per chat tab.</p>
+</section>
+<section>
+<h2>Install a native extension</h2>
+<h3>Chromium</h3>
+<p>Extract the ZIP to a permanent folder. In the extensions manager, enable Developer mode, select <strong>Load unpacked</strong>, and choose the folder containing <code>manifest.json</code>. Browser compatibility testing is limited to local Chromium fixtures.</p>
+<a href="compresix-chromium.zip">Download Chromium ZIP</a>
+<h3>Firefox</h3>
+<p>For a temporary development session, extract the ZIP and open <code>about:debugging#/runtime/this-firefox</code>. Choose <strong>Load Temporary Add-on</strong> and select <code>manifest.json</code>. Firefox removes it on restart. Persistent standard Firefox installations require a Mozilla-signed package. The userscript is the alternative if your manager supports your browser.</p>
+<a href="compresix-firefox.zip">Download Firefox development ZIP</a>
+</section>
+<section>
+<h2>Set up Advanced Mode</h2>
+<p>Basic Mode runs in the browser. For Advanced Mode, extract the engine source bundle and follow its Python setup instructions. Userscript users run <code>python launcher/control.py pair userscript</code> and then <code>python launcher/control.py start</code>. Paste the printed key into Settings, choose Advanced, and save. Native extension users pair with the extension origin displayed in its settings.</p>
+<a href="compresix-engine.zip">Download engine source bundle</a>
+</section>
+<p><a href="https://github.com/Azrul16/Compresix">Source and detailed setup</a> · <a href="https://github.com/Azrul16/Compresix/releases">Versioned releases</a></p>
+</main>
+</html>

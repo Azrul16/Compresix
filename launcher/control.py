@@ -112,7 +112,10 @@ def main():
     if cmd == "pair":
         if pid.exists():
             sys.exit("Stop the engine before pairing.")
-        if not re.fullmatch("chrome-extension://[a-p]{32}", a.origin or ""):
+        if not re.fullmatch(
+            r"chrome-extension://[a-p]{32}|moz-extension://[0-9a-f-]{36}|userscript",
+            a.origin or "",
+        ):
             sys.exit("Use the origin shown in settings.")
         with os.fdopen(
             os.open(config, os.O_CREAT | os.O_TRUNC | os.O_WRONLY, 0o600), "w"

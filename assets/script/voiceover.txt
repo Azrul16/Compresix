@@ -1,0 +1,11 @@
+How many words does it take to ask for a meal plan?
+
+“I would like you to create a weekly meal plan for two.”
+
+Compresix trims that to “Create a weekly meal plan for two.”
+
+Thirteen tokens down to eight. Still a week. Still for two.
+
+Preview the change, or skip it. Basic Mode runs right in your browser.
+
+Compresix. Compress tokens. Preserve intent.

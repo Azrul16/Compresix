@@ -24,10 +24,17 @@ class Pair(Prompt):
     candidate: str = Field(max_length=16000)
 
 
+PAIR_ORIGIN = (
+    r"(?:chrome-extension://[a-p]{32}|moz-extension://[0-9a-f-]{36}|userscript)"
+)
+
+
 def create_app(key: str, origin: str) -> FastAPI:
-    if len(key) < 32 or not re.fullmatch("chrome-extension://[a-p]{32}", origin):
+    if len(key) < 32 or not re.fullmatch(PAIR_ORIGIN, origin):
         raise ValueError("Configure extension origin and pairing key")
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(
+        docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False
+    )
     stats = {"requests": 0, "saved": 0, "repairs": 0}
     lock = threading.Lock()
 
@@ -36,7 +43,15 @@ def create_app(key: str, origin: str) -> FastAPI:
         h = request.headers
         if (
             h.get("host") != "127.0.0.1:8765"
-            or h.get("origin", origin) != origin
+            or (
+                h.get("origin") is not None
+                and (
+                    h["origin"] != origin
+                    if origin != "userscript"
+                    else not re.fullmatch(PAIR_ORIGIN, h["origin"])
+                    or h["origin"] == "userscript"
+                )
+            )
             or not secrets.compare_digest(
                 h.get("authorization", "").encode(), ("Bearer " + key).encode()
             )

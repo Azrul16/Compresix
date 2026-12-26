@@ -1,4 +1,4 @@
-import { defaults, type Config, profiles } from "./config";
+import { defaults, type Config, profiles } from "../../../packages/core/src/config";
 import { adapters } from "./adapters";
 
 const el = (id: string) => document.getElementById(id) as HTMLInputElement;

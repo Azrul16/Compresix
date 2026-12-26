@@ -1,0 +1,74 @@
+name: Distribution
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build and package
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            export COMPRESIX_VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          npm run build
+          python3 -m launcher.package
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.mjs && node tests/userscript.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compresix-${{ github.run_id }}
+          path: |
+            results/compresix-chromium.zip
+            results/compresix-firefox.zip
+            results/compresix.user.js
+            results/compresix-engine.zip
+      - name: Prepare Pages
+        if: github.ref_type == 'tag'
+        run: |
+          mkdir -p site
+          cp docs/index.html site/
+          cp results/compresix*.zip results/compresix.user.js site/
+          cp extensions/browser/public/icons/128.png site/icon.png
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref_type == 'tag'
+        with:
+          path: site
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: compresix-${{ github.run_id }}
+      - run: gh release create "$GITHUB_REF_NAME" compresix* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+  pages:
+    needs: release
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

@@ -83,3 +83,19 @@ def test_neural():
     assert nli.score("The door is open.", "The door is not open.") < 0.85
     nli.unload()
     assert nli.session is None
+
+
+def test_userscript_pairing_requires_key_and_rejects_site_origin():
+    key = "u" * 40
+    with TestClient(
+        create_app(key, "userscript"), base_url="http://127.0.0.1:8765"
+    ) as client:
+        assert client.get("/v1/health").status_code == 403
+        auth = {"Authorization": f"Bearer {key}"}
+        assert client.get("/v1/health", headers=auth).status_code == 200
+        assert (
+            client.get(
+                "/v1/health", headers={**auth, "Origin": "https://chatgpt.com"}
+            ).status_code
+            == 403
+        )

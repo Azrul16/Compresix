@@ -77,3 +77,13 @@ Added a self-contained assets/ kit with original logo, extension icons, transpar
 ## Repository documentation and manual installation
 
 Reworked README.md around store-free installation, per-site opt-in, screenshots, settings, updates, removal, troubleshooting and optional engine setup. Used the original light and dark brand artwork and local fixture captures. A clean Linux build using the source files, Node 24 and the locked dependencies produced dist/manifest.json and passed nine Vitest tests. No live chat site or Windows browser testing was performed in this documentation pass.
+
+## Native and userscript distribution
+
+Extracted the browser compression algorithms into the framework-independent TypeScript workspace at packages/core. Chromium, Firefox and the standalone userscript share the site adapters, submission controller and optimization service. Added userscript metadata, manager storage, inline controls and authenticated loopback pairing. Added the tag-driven build, release and Pages workflow and the installation site in docs/index.html. Engine packaging currently produces a source ZIP.
+
+Verified nine extension unit tests, eleven Python tests, four native Chromium chat fixtures and the standalone Basic workflow with a simulated GM API. Checked both packaged manifests and the userscript match list. Real Chrome, Brave, Firefox and manager compatibility remain unverified. Firefox distribution requires signing for persistent installation. GitHub Pages deployment and release publishing require repository configuration and a release tag.
+
+## Store submission preparation
+
+Built and checked native ZIPs for Firefox Add-ons and Microsoft Edge Add-ons, a Firefox reviewer source archive, and draft listing text in results/store. Local test coverage remains Chromium fixtures. Submission requires publisher access to the respective store accounts.

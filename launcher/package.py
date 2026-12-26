@@ -19,6 +19,11 @@ def package():
             ),
         ]:
             bundle.write(Path("dist") / entry, entry)
+    with ZipFile(output / "compresix-firefox.zip", "w", ZIP_DEFLATED) as bundle:
+        root = output / "firefox"
+        for path in sorted(root.rglob("*")):
+            if path.is_file():
+                bundle.write(path, path.relative_to(root))
     with ZipFile(output / "compresix-engine.zip", "w", ZIP_DEFLATED) as bundle:
         for name in [
             "requirements.txt",

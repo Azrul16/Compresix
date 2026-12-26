@@ -24,7 +24,7 @@ This [measured example](assets/script/demo.json) saves five visible input tokens
 
 ### 1. Get the source
 
-On Windows or Linux, install [Node.js 24 with npm](https://nodejs.org/en/download). Choose either method below.
+On Windows or Linux, install [Node.js 24 with npm](https://nodejs.org/en/download). Choose either method below. See Verification status for browser test coverage.
 
 - **Without Git** — [Download the source ZIP](https://github.com/Azrul16/Compresix/archive/refs/heads/main.zip), extract it to a permanent location, and open a terminal in the extracted folder containing `package.json`. The folder is usually named `Compresix-main`.
 - **With Git** — Open a terminal and run these commands.
@@ -90,7 +90,7 @@ These captures show the built extension in a local Chromium test profile with a 
 
 ### Compatibility
 
-The extension includes site-specific adapters for [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), [Claude](https://claude.ai) and [DeepSeek](https://chat.deepseek.com). The adapters have been tested against local HTML fixtures. Live chat sites can change their layouts, and their current behavior has not been verified. The project ships a Chromium Manifest V3 build. Firefox and mobile browsers are untested.
+The extension includes site-specific adapters for [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), [Claude](https://claude.ai) and [DeepSeek](https://chat.deepseek.com). The adapters have been tested against local HTML fixtures. Live chat sites can change their layouts, and their current behavior has not been verified. The project ships a Chromium Manifest V3 build. A separate Firefox development build is available. Direct browser and mobile testing remain open.
 
 ## Settings
 
@@ -225,3 +225,42 @@ python -c "from benchmarks.run import cases;import json;print(json.dumps(list(ca
 ```
 
 For a paired comparison, save .cache/basic.mjs from the earlier build as .cache/before.mjs and pass that path as the final argument to compare-basic.mjs. The optional table example is synthetic and reported separately. See PROGRESS.md for the measured comparison.
+
+## Userscript and Firefox builds
+
+Compresix can be installed through a native extension or through Violentmonkey or Tampermonkey. Use one Compresix installation per chat tab. All targets share the same TypeScript compression core, site adapters and submission controller.
+
+After `npm ci --cache .cache/npm`, run `npm run build` to produce the following files.
+
+| Target | Build output |
+| --- | --- |
+| Chromium Manifest V3 | `dist/` |
+| Firefox Manifest V3 | `results/firefox/` |
+| Violentmonkey and Tampermonkey | `results/compresix.user.js` |
+
+Run `python launcher/package.py` to package both extensions and the optional engine source as ZIPs in `results/`. Tagged builds automate packaging and publish versioned GitHub Release assets. Repository maintainers can enable **GitHub Actions** as the Pages source and push a numeric version tag such as `v0.1.0` to deploy the installation page and userscript update URL. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-a-github-pages-site)
+
+### Userscript installation and permissions
+
+1. Install Violentmonkey or Tampermonkey from its official distribution channel.
+2. Open the released `compresix.user.js` file in the manager or paste the contents of a locally built script into its editor. Confirm the script metadata before saving.
+3. Refresh ChatGPT, Gemini, Claude or DeepSeek. Compresix shows **Preview**, **Skip once** and **Settings** near compatible composers.
+4. Under **Settings**, enable optimization for the current site. Check **Review before sending** if desired. Basic Mode works in the browser. Savings in Settings are estimates based on observed composer clears.
+
+| Permission | Purpose |
+| --- | --- |
+| `@match` | Restricts execution to the four supported HTTPS hostnames. |
+| `@noframes` | Runs the script in the top-level document. |
+| `GM_getValue`, `GM_setValue` | Stores settings and aggregate estimated savings in manager storage. |
+| `GM_addValueChangeListener` | Refreshes site options when settings change in another tab. |
+| `GM_xmlhttpRequest`, `@connect 127.0.0.1` | Contacts the optional local engine at port 8765 with a bearer key. |
+
+Executable dependencies are bundled. The script has no remote `@require` rules. Managers can use the versioned metadata and GitHub Pages URLs to install new releases. For Advanced Mode, install the engine as described above, pair with `python launcher/control.py pair userscript`, and start the service. Store the printed key in the inline Settings and select Advanced. Manager-specific loopback behavior still needs direct testing.
+
+### Firefox installation
+
+Open `about:debugging#/runtime/this-firefox` and use **Load Temporary Add-on** to select the built Firefox `manifest.json`. This installation ends when Firefox restarts. Persistent installations in standard Firefox require a Mozilla-signed extension. For local Advanced Mode, use the `moz-extension://…` origin shown in settings when pairing. [Mozilla temporary installation guide](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/)
+
+### Verification status
+
+The native extension and standalone userscript run in local Chromium fixtures. The userscript fixture provides simulated manager APIs. Direct Chrome, Brave, Firefox, Violentmonkey and Tampermonkey compatibility remains unverified. The build targets and installation instructions describe intended platforms. [Progress and test scope](PROGRESS.md)
