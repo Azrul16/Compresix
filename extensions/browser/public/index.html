@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Compresix</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: light-dark(#122d30, #e4fffa);
+      --accent: light-dark(#036b59, #77e4c6);
+      --card: light-dark(#fff, #16282d);
+      --line: light-dark(#d2e5e0, #324449);
+    }
+    body {
+      font: 14px/1.5 system-ui;
+      color: var(--ink);
+      background: light-dark(#edf6f3, #0d191e);
+      margin: auto;
+      padding: 20px;
+      min-width: 330px;
+      max-width: 760px;
+    }
+    header,
+    label,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+      font-weight: 750;
+    }
+    span,
+    b,
+    a {
+      color: var(--accent);
+    }
+    small {
+      opacity: 0.8;
+    }
+    section,
+    article {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    article {
+      margin: 0;
+    }
+    b {
+      display: block;
+      font:
+        600 22px ui-monospace,
+        monospace;
+    }
+    label {
+      padding: 7px 0;
+    }
+    input,
+    textarea,
+    button,
+    select {
+      font: inherit;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px;
+      background: var(--card);
+      color: inherit;
+      max-width: 52%;
+    }
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+    }
+    button {
+      cursor: pointer;
+    }
+    button:first-child {
+      background: #086b5b;
+      color: white;
+      padding-inline: 18px;
+    }
+    footer {
+      margin-top: 16px;
+    }
+    table {
+      font-size: 13px;
+      width: 100%;
+      text-align: left;
+    }
+    td,
+    th {
+      padding: 7px;
+      border-bottom: 1px solid var(--line);
+    }
+    section {
+      overflow: auto;
+    }
+  </style>
+  <header>
+    <div>
+      <img
+        src="icons/64.png"
+        alt=""
+        width="30"
+        height="30"
+        style="vertical-align: middle"
+      />
+      Compresix
+    </div>
+    <input type="checkbox" id="enabled" aria-label="Enable Compresix" />
+  </header>
+  <small>Compress Tokens. Preserve Intent.</small>
+  <section>
+    <footer>
+      <strong id="site">Local workspace</strong
+      ><span id="status">Checking engine…</span>
+    </footer>
+    <label
+      >Mode<select id="mode">
+        <option>Automatic</option>
+        <option>Basic</option>
+        <option>Advanced</option>
+      </select></label
+    >
+    <label>Target<select id="profile"></select></label>
+    <div id="sites"></div>
+  </section>
+  <main></main>
+  <small>Visible input estimates only · No billing data</small>
+  <div id="details" hidden>
+    <section>
+      <label
+        >Minimum tokens saved<input type="number" id="min" min="1" max="10000"
+      /></label>
+      <label
+        >Timeout (ms)<input type="number" id="budget" min="50" max="5000"
+      /></label>
+      <label
+        >Compact tables, repeats and logs<input type="checkbox" id="compact"
+      /></label>
+      <label>Review before sending<input type="checkbox" id="preview" /></label>
+      <label
+        >Collect local aggregates<input type="checkbox" id="stats"
+      /></label>
+      <label
+        >Protected phrases, one per line<textarea id="protected"></textarea>
+      </label>
+      <label
+        >Loopback pairing key<input type="password" id="key" autocomplete="off"
+      /></label>
+      <small id="origin"></small>
+    </section>
+    <h2>Activity</h2>
+    <section><table></table></section>
+    <button id="export">Export JSON</button>
+    <button id="reset">Reset statistics</button>
+  </div>
+  <footer>
+    <button id="save">Save settings</button
+    ><a href="index.html#settings" target="_blank">Dashboard & settings ↗</a>
+  </footer>
+  <script src="ui.js"></script>
+</html>

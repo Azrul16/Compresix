@@ -1,0 +1,10 @@
+{
+  "input": "I would like you to create a weekly meal plan for two.",
+  "tokens": 8,
+  "tokenizer": "o200k_base",
+  "exact": true,
+  "original": 13,
+  "text": "Create a weekly meal plan for two.",
+  "method": "phrasing",
+  "repairs": 0
+}
